@@ -114,6 +114,6 @@ for (const [i, name] of [
     }
   }
   await sharp(b, { raw: { width: w, height: h, channels: 3 } })
-    .webp({ quality: 89 })
+    .webp({ quality: 71 })
     .toFile("public/" + name + ".webp");
 }

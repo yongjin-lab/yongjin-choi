@@ -6,6 +6,8 @@ export default function sitemap() {
     "posts/",
     "projects/",
     "about/",
-    ...summaries().map((p) => "posts/" + p.slug + "/"),
+    ...summaries()
+      .filter((p) => !p.sample)
+      .map((p) => "posts/" + p.slug + "/"),
   ].map((path) => ({ url: site + "/" + path }));
 }

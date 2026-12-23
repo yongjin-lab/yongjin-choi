@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title,
     description: p.description,
+    robots: { index: !p.sample, follow: true },
     alternates: { canonical: url },
     openGraph: {
       title,

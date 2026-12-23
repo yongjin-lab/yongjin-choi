@@ -5,8 +5,9 @@ export type Post = PostSummary & {
   body: string;
   status: "published" | "draft";
 };
-export const site = new URL(process.env.SITE_URL || "http://localhost:3000")
-  .origin;
+export const site = new URL(
+  process.env.SITE_URL || "https://yongjin-choi.vercel.app",
+).origin;
 export function validate(posts: Post[]) {
   const seen = new Set();
   for (const p of posts) {
@@ -49,3 +50,5 @@ export function getPosts() {
 export const summaries = () => getPosts().map(({ body, ...p }) => p);
 export const getPost = (slug: string) =>
   getPosts().find((p) => p.slug === slug);
+if (!site.startsWith("https://") || new URL(site).hostname === "localhost")
+  throw Error("운영 SITE_URL에 HTTPS 도메인을 입력해 주세요");
