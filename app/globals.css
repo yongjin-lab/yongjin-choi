@@ -357,3 +357,6 @@ article pre {
     height: 362px;
   }
 }
+.projects dl>div{display:grid;grid-template-columns:5.2em 1fr;margin-top:14px;font-size:15px;line-height:1.75}
+.projects dt{color:#10695b;font-weight:600}
+.projects b a:hover{text-decoration:underline}

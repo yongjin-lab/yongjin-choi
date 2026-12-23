@@ -1,6 +1,6 @@
 import { Archive } from "@/components/Archive";
 import { summaries } from "@/lib/posts";
-import Projects from "./projects/page";
+import Projects from "@/components/Projects";
 export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   const posts = summaries();
