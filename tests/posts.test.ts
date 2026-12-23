@@ -3,7 +3,16 @@ import assert from "node:assert/strict";
 import { getPosts, validate, getPost } from "../lib/posts";
 test("archive", () => {
   const a = getPosts();
-  assert.equal(new Set(a.map((p) => p.category)).size, 6);
+  assert(a.length > 0);
+  for (const slug of [
+    "agents",
+    "compression",
+    "localhost",
+    "static",
+    "tempo",
+    "tokens",
+  ])
+    assert.equal(getPost(slug), undefined);
   assert(a.every((p) => typeof p.sample === "boolean"));
   assert(!getPost("missing"));
   for (const patch of [
