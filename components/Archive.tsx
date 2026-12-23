@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Search, ArrowUpRight, ArrowRight } from "lucide-react";
 import {
   categories,
+  categoryLabels,
   searchPosts,
   type Category,
   type PostSummary,
@@ -14,26 +15,24 @@ export function Header() {
     <header className="flex items-center justify-between">
       <a href="/" className="brand flex items-center">
         <i aria-hidden="true" />
-        YONGJIN CHOI<span>.</span>
+        최용진<span>.</span>
       </a>
       <nav className="flex items-center">
-        {["Posts", "Projects", "About", "Search"].map((n) => {
-          const href = "/" + n.toLowerCase() + "/";
-          return (
-            <a
-              key={n}
-              href={href}
-              aria-label={n}
-              aria-current={
-                path.startsWith(href) || (path === "/" && n === "Posts")
-                  ? "page"
-                  : undefined
-              }
-            >
-              {n === "Search" ? <Search size={20} /> : n}
-            </a>
-          );
-        })}
+        {[
+          ["/posts/", "글"],
+          ["/projects/", "프로젝트"],
+          ["/about/", "소개"],
+          ["/search/", "검색"],
+        ].map(([href, label]) => (
+          <a
+            key={href}
+            href={href}
+            aria-label={label}
+            aria-current={path.startsWith(href) ? "page" : undefined}
+          >
+            {href === "/search/" ? <Search size={20} /> : label}
+          </a>
+        ))}
       </nav>
     </header>
   );
@@ -41,7 +40,7 @@ export function Header() {
 export function Meta({ p }: { p: PostSummary }) {
   return (
     <div className="meta flex items-center gap-3">
-      <strong>{p.category}</strong>
+      <strong>{categoryLabels[p.category]}</strong>
       <time>{p.date.replaceAll("-", ".")}</time>
       {p.sample && <small>예시 글</small>}
     </div>
@@ -89,7 +88,7 @@ export function Archive({
       )}
       <div className="bar flex items-center justify-between flex-wrap gap-4">
         <h2 aria-live="polite">
-          {home ? "Latest Posts" : found.length + "개의 글"}
+          {home ? "최근 글" : found.length + "개의 글"}
         </h2>
         <div className="tabs flex flex-wrap">
           {[undefined, ...categories].map((c) => (
@@ -98,7 +97,7 @@ export function Archive({
               aria-pressed={c === cat}
               onClick={() => filter(c)}
             >
-              {c || "All"}
+              {c ? categoryLabels[c] : "전체"}
             </button>
           ))}
         </div>
@@ -108,7 +107,9 @@ export function Archive({
       ))}
       {!found.length && (
         <div className="py-12">
-          검색 결과가 없습니다.{" "}
+          {mode === "search"
+            ? "검색 결과가 없습니다."
+            : "이 분류에 글이 없습니다."}{" "}
           <button
             onClick={() => {
               query("");

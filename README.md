@@ -1,4 +1,4 @@
-# YONGJIN CHOI. — Field Notes
+# 최용진의 기술 노트
 
 최용진의 기술 블로그. Next.js 정적 내보내기와 Tailwind CSS를 사용한다. 프로젝트 소개는 실제 프로젝트를 바탕으로 작성했고, 초기 글 6개는 모두 예시다.
 
@@ -33,7 +33,7 @@ status: published
 여기부터 본문이다.
 ```
 
-AI, Security, Engineering, Experiments, Essays, Notes 중 한 가지를 선택한다. sample 값이 true면 예시 표시가 붙고 피드와 사이트맵에서 제외된다. status가 published인 글만 노출한다. draft는 빌드에서 제외된다. GitHub 소스가 공개될 수 있으므로 비공개 원고는 Git에서 제외되는 content/drafts/에 보관한다. 검색은 제목, 요약, 태그, 분류를 대상으로 한다. 홈 추천 글은 app/page.tsx에서 지정한다.
+AI, Security, Engineering, Experiments, Essays, Notes 중 한 가지를 선택한다. sample 값이 true면 예시 표시가 붙고 피드와 사이트맵에서 제외된다. status가 published인 글만 노출한다. draft는 빌드에서 제외된다. GitHub 소스가 공개될 수 있으므로 비공개 원고는 Git에서 제외되는 content/drafts/에 보관한다. 검색은 제목, 요약, 태그, 분류를 대상으로 한다. 홈 상단에는 가장 최근에 발행한 실제 글을 표시한다.
 
 ## 검증과 배포
 

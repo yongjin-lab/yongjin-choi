@@ -29,11 +29,11 @@ export default function Projects({ full = false }: { full?: boolean }) {
     <section className="projects">
       {full ? (
         <h1>
-          Projects<span>.</span>
+          프로젝트<span>.</span>
         </h1>
       ) : (
         <h2>
-          <a href="/projects/">Projects →</a>
+          <a href="/projects/">프로젝트 →</a>
         </h2>
       )}
       {projects.map(([name, url, purpose, feature, context, stack]) => (

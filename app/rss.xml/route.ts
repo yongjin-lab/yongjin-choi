@@ -23,7 +23,7 @@ export function GET() {
       );
     });
   return new Response(
-    '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>YONGJIN CHOI.</title><link>' +
+    '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>최용진의 기술 노트</title><link>' +
       site +
       "/</link><description>최용진의 기술 기록</description>" +
       items.join("") +

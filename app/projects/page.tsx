@@ -1,6 +1,6 @@
 import Projects from "@/components/Projects";
 export const metadata = {
-  title: "Projects",
+  title: "프로젝트",
   alternates: { canonical: "/projects/" },
 };
 export default function Page() {

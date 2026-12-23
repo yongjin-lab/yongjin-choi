@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "About",
+  title: "소개",
   alternates: { canonical: "/about/" },
 };
 export default function About() {
