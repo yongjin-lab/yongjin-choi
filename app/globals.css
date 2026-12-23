@@ -357,6 +357,71 @@ article pre {
     height: 362px;
   }
 }
-.projects dl>div{display:grid;grid-template-columns:5.2em 1fr;margin-top:14px;font-size:15px;line-height:1.75}
-.projects dt{color:#10695b;font-weight:600}
-.projects b a:hover{text-decoration:underline}
+.projects dl > div {
+  display: grid;
+  grid-template-columns: 5.2em 1fr;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.projects dt {
+  color: #10695b;
+  font-weight: 600;
+}
+.projects b a:hover {
+  text-decoration: underline;
+}
+.tags,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #126658;
+  margin: 24px 0;
+  font-size: 15px;
+}
+.pager {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+  margin-top: 44px;
+}
+.pager a {
+  max-width: 46%;
+}
+article aside {
+  padding: 15px 22px;
+  border-left: 2px solid var(--green);
+  background: #eeefe9;
+  line-height: 2;
+}
+article aside a {
+  display: block;
+}
+article h2 {
+  scroll-margin: 24px;
+}
+article pre {
+  padding: 20px;
+  background: #162723;
+  color: #f4f9f7;
+  border-radius: 6px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+article :not(pre) > code {
+  background: #e6ebe6;
+  padding: 2px 5px;
+}
+article ul,
+article ol {
+  list-style: revert;
+  padding-left: 1.5em;
+  line-height: 1.9;
+}
+article p a {
+  text-decoration: underline;
+}
+article blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--green);
+}

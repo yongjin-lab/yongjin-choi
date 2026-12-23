@@ -4,7 +4,7 @@ import Projects from "@/components/Projects";
 export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   const posts = summaries();
-  const feature = posts.find((p) => p.slug === "tempo") ?? posts[0];
+  const feature = posts.find((p) => !p.sample) ?? posts[0];
   return (
     <>
       <div className="hero">

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Search, ArrowUpRight, ArrowRight } from "lucide-react";
 import {
@@ -43,14 +43,14 @@ export function Meta({ p }: { p: PostSummary }) {
     <div className="meta flex items-center gap-3">
       <strong>{p.category}</strong>
       <time>{p.date.replaceAll("-", ".")}</time>
-      {p.sample && <small>예시</small>}
+      {p.sample && <small>예시 글</small>}
     </div>
   );
 }
 export function Row({ p }: { p: PostSummary }) {
   return (
     <a className="entry flex items-center" href={"/posts/" + p.slug + "/"}>
-      <img src={"/" + p.category + ".webp"} alt="" />
+      <img loading="lazy" src={"/" + p.category + ".webp"} alt="" />
       <div>
         <Meta p={p} />
         <h3>{p.title}</h3>
@@ -69,6 +69,10 @@ export function Archive({
 }) {
   const [q, query] = useState(""),
     [cat, filter] = useState<Category>();
+  useEffect(() => {
+    if (mode === "search")
+      query(new URLSearchParams(location.search).get("q") ?? "");
+  }, [mode]);
   const found = searchPosts(posts, q, cat),
     home = mode === "home";
   return (
@@ -104,7 +108,7 @@ export function Archive({
       ))}
       {!found.length && (
         <div className="py-12">
-          검색 결과가 없어.{" "}
+          검색 결과가 없습니다.{" "}
           <button
             onClick={() => {
               query("");

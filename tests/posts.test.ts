@@ -14,3 +14,10 @@ test("archive", () => {
     assert.throws(() => validate([{ ...a[0], ...patch }] as any));
   assert.throws(() => validate([...a, a[0]]));
 });
+test("초안 제외 및 공개 상태 누락 차단", () => {
+  const p = getPosts()[0];
+  assert.deepEqual(validate([{ ...p, status: "draft" }]), []);
+  assert.throws(() => validate([{ ...p, status: undefined } as any]));
+  assert.throws(() => validate([{ ...p, tags: [] }]));
+  assert.equal(validate([{ ...p, sample: false }]).length, 1);
+});

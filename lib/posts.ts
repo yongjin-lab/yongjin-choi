@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import matter from "gray-matter";
 import { categories, type PostSummary } from "./search";
-export type Post = PostSummary & { body: string };
+export type Post = PostSummary & {
+  body: string;
+  status: "published" | "draft";
+};
 export const site = new URL(process.env.SITE_URL || "http://localhost:3000")
   .origin;
 export function validate(posts: Post[]) {
@@ -12,6 +15,9 @@ export function validate(posts: Post[]) {
       !/[a-z0-9]/.test(p.slug) ||
       !/^[a-z0-9-]+$/.test(p.slug) ||
       !categories.includes(p.category) ||
+      !["draft", "published"].includes(p.status) ||
+      !p.tags?.length ||
+      typeof p.date !== "string" ||
       typeof p.sample !== "boolean" ||
       !Array.isArray(p.tags) ||
       ![p.title, p.description, p.body, ...p.tags].every(
@@ -23,7 +29,9 @@ export function validate(posts: Post[]) {
       throw Error("Invalid post: " + p.slug);
     seen.add(p.slug);
   }
-  return posts.sort((a, b) => b.date.localeCompare(a.date));
+  return posts
+    .filter((p) => p.status === "published")
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 export function getPosts() {
   return validate(
